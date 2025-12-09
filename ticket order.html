@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Conf 2025 - Bilet Yarat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #3498db, #8e44ad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .form-section, .ticket-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-section:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .upload-area {
+            border: 2px dashed #3498db;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #f8fafc;
+        }
+        
+        .upload-area:hover, .upload-area.hover {
+            background-color: #e8f4fc;
+            border-color: #2980b9;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .upload-note {
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+        
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            display: none;
+            border: 3px solid #3498db;
+        }
+        
+        .avatar-controls {
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .control-btn {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        
+        .control-btn:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        input.error {
+            border-color: #e74c3c;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #3498db, #8e44ad);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .ticket-section {
+            display: none;
+        }
+        
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .congrats-text {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .ticket-info {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        
+        .ticket-card {
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+            margin-top: 20px;
+        }
+        
+        .event-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .event-details {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .user-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .user-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .user-github {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .back-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background 0.3s;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #95a5a6;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .form-section, .ticket-section {
+                padding: 20px;
+            }
+        }
+        
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .status-success {
+            background-color: #d5edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Coding Conf 2025 Üçün Səyahətiniz Buradan Başlayır!</h1>
+            <p class="subtitle">Gələn ilin ən böyük kodlaşdırma konfransında yerinizi təhlükəsiz edin.</p>
+        </div>
+        
+        <div class="status-message" id="statusMessage"></div>
+        
+        <div class="main-content">
+            <!-- Form hissəsi -->
+            <div class="form-section" id="formSection">
+                <h2 class="section-title">Avatar Yüklə</h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p class="upload-text">Faylı buraya sürükləyin və ya yükləmək üçün klikləyin</p>
+                    <p class="upload-note"><strong>Şəkilinizi yükləyin (JPG və ya PNG, maksimum ölçü: 500KB)</strong></p>
+                    
+                    <img class="avatar-preview" id="avatarPreview" src="" alt="Avatar preview">
+                    
+                    <div class="avatar-controls" id="avatarControls">
+                        <button class="control-btn" id="removeImageBtn"><i class="fas fa-trash-alt"></i> Şəkli sil</button>
+                        <button class="control-btn" id="changeImageBtn"><i class="fas fa-edit"></i> Şəkli dəyiş</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName">Tam Ad</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="fullName" placeholder="Tam adınızı daxil edin">
+                    </div>
+                    <div class="error-message" id="nameError">Xahiş edirik adınızı daxil edin</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-poçt Ünvanı</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="example@email.com">
+                    </div>
+                    <div class="error-message" id="emailError">Xahiş edirik düzgün e-poçt ünvanı daxil edin</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="github">GitHub İstifadəçi Adı</label>
+                    <div class="input-with-icon">
+                        <i class="fab fa-github input-icon"></i>
+                        <input type="text" id="github" placeholder="@istifadəçiadı">
+                    </div>
+                    <div class="error-message" id="githubError">Xahiş edirik GitHub istifadəçi adınızı daxil edin</div>
+                </div>
+                
+                <button class="submit-btn" id="generateTicketBtn">
+                    <i class="fas fa-ticket-alt"></i> Biletimi Yarad
+                </button>
+            </div>
+            
+            <!-- Bilet hissəsi -->
+            <div class="ticket-section" id="ticketSection">
+                <div class="ticket-header">
+                    <h2 class="congrats-text" id="congratsText">Təbriklər, [Ad]!</h2>
+                    <p class="ticket-info">Biletiniz hazırdır. Biletinizi <span id="userEmail">example@email.com</span> ünvanına e-poçtla göndərdik və hadisəyə qədər yeniləmələr göndərəcəyik.</p>
+                </div>
+                
+                <div class="ticket-card">
+                    <h3 class="event-title">Coding Conf</h3>
+                    <p class="event-details">31 Yanvar 2025 / Austin, TX</p>
+                    
+                    <div class="user-info">
+                        <div class="user-name" id="ticketName">Tam Ad</div>
+                        <div class="user-github" id="ticketGithub">@githubistifadəçisi</div>
+                    </div>
+                </div>
+                
+                <button class="back-btn" id="backToFormBtn">
+                    <i class="fas fa-arrow-left"></i> Yeni Bilet Yarad
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Coding Conf 2025 &copy; Bütün hüquqlar qorunur.</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM elementləri
+        const formSection = document.getElementById('formSection');
+        const ticketSection = document.getElementById('ticketSection');
+        const uploadArea = document.getElementById('uploadArea');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const avatarControls = document.getElementById('avatarControls');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+        const changeImageBtn = document.getElementById('changeImageBtn');
+        const generateTicketBtn = document.getElementById('generateTicketBtn');
+        const backToFormBtn = document.getElementById('backToFormBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        
+        // Form inputları
+        const fullNameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('email');
+        const githubInput = document.getElementById('github');
+        
+        // Error mesajları
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const githubError = document.getElementById('githubError');
+        
+        // Bilet məlumatları
+        const congratsText = document.getElementById('congratsText');
+        const userEmail = document.getElementById('userEmail');
+        const ticketName = document.getElementById('ticketName');
+        const ticketGithub = document.getElementById('ticketGithub');
+        
+        // Yüklənmiş fayl
+        let uploadedFile = null;
+        
+        // Upload sahəsinə fayl sürükləmə
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('hover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('hover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('hover');
+            
+            const file = e.dataTransfer.files[0];
+            handleFileUpload(file);
+        });
+        
+        // Upload sahəsinə klikləmə
+        uploadArea.addEventListener('click', () => {
+            if (!uploadedFile) {
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.accept = 'image/jpeg, image/png';
+                
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    handleFileUpload(file);
+                });
+                
+                fileInput.click();
+            }
+        });
+        
+        // Fayl yükləməni idarə et
+        function handleFileUpload(file) {
+            if (!file) return;
+            
+            // Fayl tipini yoxla
+            if (!file.type.match('image/jpeg') && !file.type.match('image/png')) {
+                showStatus('Xəta: Yalnız JPG və ya PNG formatlı fayllar qəbul olunur', 'error');
+                return;
+            }
+            
+            // Fayl ölçüsünü yoxla (500KB)
+            if (file.size > 500 * 1024) {
+                showStatus('Xəta: Fayl çox böyükdür. Zəhmət olmasa 500KB-dan kiçik şəkil yükləyin', 'error');
+                return;
+            }
+            
+            uploadedFile = file;
+            
+            // Şəkli göstər
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                avatarPreview.src = e.target.result;
+                avatarPreview.style.display = 'block';
+                avatarControls.style.display = 'flex';
+                
+                // Upload sahəsindəki mətnləri dəyiş
+                uploadArea.querySelector('.upload-text').style.display = 'none';
+                uploadArea.querySelector('.upload-note').style.display = 'none';
+                uploadArea.querySelector('.upload-icon').style.display = 'none';
+                
+                showStatus('Şəkil uğurla yükləndi!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // Şəkli sil
+        removeImageBtn.addEventListener('click', () => {
+            uploadedFile = null;
+            avatarPreview.style.display = 'none';
+            avatarControls.style.display = 'none';
+            
+            // Upload sahəsindəki mətnləri geri qaytar
+            uploadArea.querySelector('.upload-text').style.display = 'block';
+            uploadArea.querySelector('.upload-note').style.display = 'block';
+            uploadArea.querySelector('.upload-icon').style.display = 'block';
+        });
+        
+        // Şəkli dəyiş
+        changeImageBtn.addEventListener('click', () => {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/jpeg, image/png';
+            
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                handleFileUpload(file);
+            });
+            
+            fileInput.click();
+        });
+        
+        // Form doğrulama
+        function validateForm() {
+            let isValid = true;
+            
+            // Ad yoxlanışı
+            if (!fullNameInput.value.trim()) {
+                nameError.style.display = 'block';
+                fullNameInput.classList.add('error');
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+                fullNameInput.classList.remove('error');
+            }
+            
+            // E-poçt yoxlanışı
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailInput.value.trim() || !emailRegex.test(emailInput.value)) {
+                emailError.style.display = 'block';
+                emailInput.classList.add('error');
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+                emailInput.classList.remove('error');
+            }
+            
+            // GitHub yoxlanışı
+            if (!githubInput.value.trim()) {
+                githubError.style.display = 'block';
+                githubInput.classList.add('error');
+                isValid = false;
+            } else {
+                githubError.style.display = 'none';
+                githubInput.classList.remove('error');
+            }
+            
+            // Avatar yoxlanışı
+            if (!uploadedFile) {
+                showStatus('Zəhmət olmasa avatar şəklinizi yükləyin', 'error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Bilet yarat
+        generateTicketBtn.addEventListener('click', () => {
+            if (validateForm()) {
+                // Bilet məlumatlarını doldur
+                const userName = fullNameInput.value.trim();
+                const userEmailValue = emailInput.value.trim();
+                const userGithub = githubInput.value.trim();
+                
+                congratsText.textContent = `Təbriklər, ${userName}!`;
+                userEmail.textContent = userEmailValue;
+                ticketName.textContent = userName;
+                ticketGithub.textContent = userGithub;
+                
+                // Formu gizlət, bilet göstər
+                formSection.style.display = 'none';
+                ticketSection.style.display = 'block';
+                
+                // Status mesajını göstər
+                showStatus('Biletiniz uğurla yaradıldı! E-poçtunuzu yoxlayın.', 'success');
+            }
+        });
+        
+        // Forma qayıt
+        backToFormBtn.addEventListener('click', () => {
+            ticketSection.style.display = 'none';
+            formSection.style.display = 'block';
+            
+            // Formu təmizlə
+            fullNameInput.value = '';
+            emailInput.value = '';
+            githubInput.value = '';
+            
+            // Avatarı təmizlə
+            removeImageBtn.click();
+            
+            // Status mesajını təmizlə
+            statusMessage.style.display = 'none';
+        });
+        
+        // Status mesajı göstər
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = 'status-message';
+            statusMessage.classList.add(`status-${type}`);
+            statusMessage.style.display = 'block';
+            
+            // 5 saniyədən sonra status mesajını gizlət
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Demo məlumatları ilə formu doldur
+        function populateDemoData() {
+            fullNameInput.value = "Nəsimi Əliyev";
+            emailInput.value = "nesimi@email.com";
+            githubInput.value = "@nesimialiyev";
+            
+            // Demo şəkli əlavə et
+            const demoImageUrl = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80";
+            
+            // Şəkli yüklə
+            fetch(demoImageUrl)
+                .then(response => response.blob())
+                .then(blob => {
+                    const file = new File([blob], "demo-avatar.jpg", { type: "image/jpeg" });
+                    handleFileUpload(file);
+                })
+                .catch(error => {
+                    console.log("Demo şəkil yüklənərkən xəta baş verdi:", error);
+                });
+        }
+        
+        // Səhifə yükləndikdə demo məlumatları əlavə et
+        window.addEventListener('DOMContentLoaded', () => {
+            // Demo məlumatlarını əlavə etmək üçün 2 saniyə gözlə
+            setTimeout(populateDemoData, 500);
+        });
+    </script>
+</body>
+</html>
